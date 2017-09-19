@@ -26,3 +26,8 @@ What you need to do:
 * Download the https://realgames.co/downloads/tutorials/homeio/sdk.zip[Home I/O SDK]
 ** Untrack it and copy _lib/EngineIO.dll_ into your project libs folder
 * Open _HomeIO MQTT Connector_ solution and run project build
+
+## Install and configure RabbitMQ
+
+* Download and run https://www.rabbitmq.com/install-windows.html[RabbitMQ Installer]
+* Enable mqtt plugin: `rabbitmq-plugins enable rabbitmq_mqtt`
