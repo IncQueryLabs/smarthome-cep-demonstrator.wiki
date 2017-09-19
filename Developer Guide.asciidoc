@@ -1,0 +1,27 @@
+# _Smarthome_ demonstrator developer guide
+
+This page contains a description about how to set up the development environment.
+
+## Smarthome demonstrator
+
+* Clone git repository
+
+`git clone git@github.com:IncQueryLabs/smarthome-cep-demonstrator.git`
+
+* Download eclipse installer
+* Add Github project
+  _TODO_
+* Run setup
+
+## HomeIO-MQTT connector
+
+This is a simple C# project to connect smarthome with Home I/O simulator.
+
+What you need to do:
+
+* Download and install Visual Studio (2015 or later)
+* Download and install https://realgames.co/home-io/[Home I/O]
+** Follow the https://realgames.co/docs/homeio/en/installation/[installation guide]
+** 30 days free trial available
+* Download the https://realgames.co/downloads/tutorials/homeio/sdk.zip[Home I/O SDK]
+** Untrack it and copy _lib/EngineIO.dll_ into your project libs folder
