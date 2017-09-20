@@ -36,7 +36,7 @@ What you need to do:
 
 ## Install and configure RabbitMQ
 
-Another MQTT broker can also be used, configure it to be *loclahost/1883* (default MQTT port)
+Another MQTT broker can also be used, configure it to be *localhost:1883* (default MQTT port)
 
 * Download and run https://www.rabbitmq.com/install-windows.html[RabbitMQ Installer]
 * Enable mqtt plugin: `rabbitmq-plugins enable rabbitmq_mqtt`
