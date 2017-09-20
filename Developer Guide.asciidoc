@@ -18,7 +18,7 @@ Oomph setup is currently under development, which will simplify the install, unt
 * Run *mvn clean install* in the root of the projects.
 * Import the projects into eclipse (previous step is essential in order to compile correctly)
 * Set the *SmarthomeRuntime.target* as active target platform
-* Run *openHAB_Runtime.launch from* eclipse.
+* Run *openHAB_Runtime.launch* from eclipse.
 
 ## HomeIO-MQTT connector
 
@@ -35,6 +35,8 @@ What you need to do:
 * Open _HomeIO MQTT Connector_ solution and run project build
 
 ## Install and configure RabbitMQ
+
 Another MQTT broker can also be used, configure it to be *loclahost/1883* (default MQTT port)
+
 * Download and run https://www.rabbitmq.com/install-windows.html[RabbitMQ Installer]
 * Enable mqtt plugin: `rabbitmq-plugins enable rabbitmq_mqtt`
