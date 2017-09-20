@@ -2,16 +2,23 @@
 
 This page contains a description about how to set up the development environment.
 
-## Smarthome demonstrator
+## Dependencies
+1. Eclipse
+2. Maven
 
-* Clone git repository
+## Install
+Oomph setup is currently under development, which will simplify the install, until that:
 
-`git clone git@github.com:IncQueryLabs/smarthome-cep-demonstrator.git`
-
-* Download eclipse installer
-* Add Github project
-  _TODO_
-* Run setup
+* Clone our git repository: *git clone https://github.com/IncQueryLabs/smarthome-cep-demonstrator.git*
+* On the same level with *smarthome-cep-demonstrator*, a *libs* folder should be created. Download the files below, and place it there
+** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/binding/org.openhab.binding.mqtt/1.10.0-SNAPSHOT/org.openhab.binding.mqtt-1.10.0-20170626.132034-43.jar[MQTT Event Bus binding]
+** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/io/org.openhab.io.transport.mqtt/1.10.0-SNAPSHOT/org.openhab.io.transport.mqtt-1.10.0-20170626.132034-43.jar[OpenHAB MQTT transport]
+** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/ui/org.openhab.ui.habpanel/2.2.0-SNAPSHOT/org.openhab.ui.habpanel-2.2.0-20170918.213904-44.jar[habpanel]
+** EngineIO.dll from the https://realgames.co/downloads/tutorials/homeio/sdk.zip[Home I/O SDK]
+* Run *mvn clean install* in the root of the projects.
+* Import the projects into eclipse (previous step is essential in order to compile correctly)
+* Set the *SmarthomeRuntime.target* as active target platform
+* Run *openHAB_Runtime.launch from* eclipse.
 
 ## HomeIO-MQTT connector
 
@@ -28,6 +35,6 @@ What you need to do:
 * Open _HomeIO MQTT Connector_ solution and run project build
 
 ## Install and configure RabbitMQ
-
+Another MQTT broker can also be used, configure it to be *loclahost/1883* (default MQTT port)
 * Download and run https://www.rabbitmq.com/install-windows.html[RabbitMQ Installer]
 * Enable mqtt plugin: `rabbitmq-plugins enable rabbitmq_mqtt`
