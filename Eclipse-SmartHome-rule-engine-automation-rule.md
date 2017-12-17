@@ -3,64 +3,63 @@ The following automation rule is an example for automation rules in Eclipse Smar
 The state OPEN means motion for a motion detector, and darkness for a brightness sensor. There is no way for creating helper states for them. Another note, _\u003d_ is a Unicode character for the _equal sign_.
 
 ```json
- "rule_1": {
-    "class": "org.eclipse.smarthome.automation.Rule",
-    "value": {
-      "triggers": [
-        {
-          "id": "1",
-          "label": "an item state changes",
-          "description": "This triggers the rule if an item state has changed.",
-          "configuration": {
-            "properties": {
-              "itemName": "A_Motion_Detector",
-              "state": "OPEN"
-            }
-          },
-          "type": "core.ItemStateChangeTrigger"
-        }
-      ],
-      "conditions": [
-        {
-          "inputs": {},
-          "id": "3",
-          "label": "an item has a given state",
-          "description": "Compares the item state with the given value",
-          "configuration": {
-            "properties": {
-              "itemName": "A_Brightness_Sensor",
-              "state": "OPEN",
-              "operator": "\u003d"
-            }
-          },
-          "type": "core.ItemStateCondition"
-        }
-      ],
-
+"rule_1": {
+   "class": "org.eclipse.smarthome.automation.Rule",
+   "value": {
+     "triggers": [
+       {
+         "id": "1",
+         "label": "an item state changes",
+         "description": "This triggers the rule if an item state has changed.",
+         "configuration": {
+           "properties": {
+             "itemName": "A_Motion_Detector",
+             "state": "OPEN"
+           }
+         },
+         "type": "core.ItemStateChangeTrigger"
+       }
+     ],
+     "conditions": [
+       {
+         "inputs": {},
+         "id": "3",
+         "label": "an item has a given state",
+         "description": "Compares the item state with the given value",
+         "configuration": {
+           "properties": {
+             "itemName": "A_Brightness_Sensor",
+             "state": "OPEN",
+             "operator": "\u003d"
+           }
+         },
+         "type": "core.ItemStateCondition"
+       }
+     ],
       "actions": [
-        {
-          "inputs": {},
-          "id": "2",
-          "label": "send a command",
-          "description": "Sends a command to a specified item.",
-          "configuration": {
-            "properties": {
-              "itemName": "A_Lights",
-              "command": "ON"
-            }
-          },
-          "type": "core.ItemCommandAction"
-        }
-      ],
-      "configuration": {
-        "properties": {}
-      },
-      "configDescriptions": [],
-      "uid": "rule_1",
-      "name": "A lights on to motion",
-      "tags": [],
-      "visibility": "VISIBLE",
-      "description": "A lights on to motion"
-    }
-  }
+       {
+         "inputs": {},
+         "id": "2",
+         "label": "send a command",
+         "description": "Sends a command to a specified item.",
+         "configuration": {
+           "properties": {
+             "itemName": "A_Lights",
+             "command": "ON"
+           }
+         },
+         "type": "core.ItemCommandAction"
+       }
+     ],
+     "configuration": {
+       "properties": {}
+     },
+     "configDescriptions": [],
+     "uid": "rule_1",
+     "name": "A lights on to motion",
+     "tags": [],
+     "visibility": "VISIBLE",
+     "description": "A lights on to motion"
+   }
+ }
 ```
