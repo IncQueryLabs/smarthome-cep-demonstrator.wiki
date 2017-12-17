@@ -172,4 +172,58 @@ end
 With the help of the Dimmable switch, we can switch a Dimmable light on or off with a Short press, or increase or decrease the light’s brightness with a Long press.
 
 In HomeIO – as mentioned in the description of the Dimmer switch – the Short press and Long press functionality is not provided by the Dimmer switch, it has to be handled with outer logic. This enables us to customize, how long we have to hold the switch to change into dimming mode and the intensity of the dimming.
+
 ### Short press
+
+A press is a Short press if we release the switch within 1 second. As a result, when pressing a switch, we do not actually know, what will happen, only after we release it. If this press was an up press, the light is switched ON. If the press was a down press, the light is switched off.
+
+This is an example rule in room E, where two Dimmer switches control one light.
+
+```
+rule "E Lights Switch On"
+    when
+        $light : Item( name == "E_Lights_Analog") 
+
+        $switchPressed : ItemStateHistory( ( 
+        name == "E_Light_Switch_Dimmer_1_Up" || 
+        name == "E_Light_Switch_Dimmer_2_Up" ) && 
+        newState == PRESSED )
+
+        ItemStateChangedEvent ( 
+        this after[0s,1s] $switchPressed && (
+        name == "E_Light_Switch_Dimmer_1_Up" || 
+        name == "E_Light_Switch_Dimmer_2_Up" ) && 
+        newState == RELEASED )
+    then
+        openhab.postCommand($light, ON);
+end
+```
+
+A technical reminder, the _ItemStateChangedEvent_ is only available in the simulated now. For past events _ItemStateHistory_ is used. So first, we find the event, when the switch was pressed and save it into a variable, _$switchPressed_. If within 1 second we release the switch, a Short press is happened.
+
+### Long press
+
+A press is a Long press, if we hold the switch for more than 1 second. This starts changing the light’s brightness until we hold it. If the press is an up press, it increases the light’s brightness, if the percent value of the light is less than 100. If the press is a down press, it starts decreasing the light’s brightness, if the percent value of the light is more than 0.
+
+The detection of the Long press is harder than the Short press because there we received and event (switch release), from which the short press could be unambiguously detected. As opposed to this, when the Long press starts, there is no such an event, the Drools could react to because Drools only supports event based reaction, not time based.
+
+The action to the Long press is also not trivial. This is also because of the fact that Drools is not used for time based events. As a result, increasing or decreasing the light’s brightness with a fixed period is not supported.
+
+To solve these problems, I have created a helper class for dimming the light, _TimedDimmer_. Its parameters are the light to dim, increase or decrease, dimming intensity, delay, period to repeat. It implements the _ITimedCommand_ interface. 
+
+With the help of this, the command can be issued with Drools, and the actual execution of the command is happening elsewhere. The delayed functionality is used, to solve the Long press problem. When we press the switch, we send this command with a delay of 1 second, and if we release the switch within this interval, we retract this command before it is executed.
+
+For this functionality, Drools decision table is used. Its purpose is similar to rule templates, but here is not just the data specified in the table. It has additional cells, for processing the data cell’s values. There is no template attached to it, so it contains all information for the rule creation.
+
+The relevant parts of the table which handles the sending of a TimedDimmer command:
+
+![](https://i.imgur.com/rUQYEu8.png)
+
+The red cells are the cells containing the rule logic, and the green cells are the data cells. The blue cells are just description. First row of the red cells specifies whether the column is evaluated as a condition or an action. If the first row was a condition in that column, the second row of the red cells specifies the fact or event, upon which we have a condition. The third row of the red cells is where we have the condition to the attribute of the above specified fact or event. If we want to use more attribute condition to one fact or event, we have to merge its cell with its neighboring column, like it is done with _ItemStateChangedEvent_. If the first row was an action, the second row is not needed, and the third row is the action to execute if all conditions match.
+
+The rules are generated from the logic specified in the red cells, and the data specified in the green cells. Every green row will be one rule. If the condition’s third cell is simple attribute, the rule will check whether the attribute equals to the corresponding data cell, such as _name_ and _newState_. If the data is a list, like in the second column, the processing of the list can be specified. We can set what kind of logical connection should be between the list elements. The _forall_(||) means that the list elements will be in logical or connection. The _$_ part is where the list element is placed in the generated rule. The _name == "$"_ means that the event’s item name has to be one of the elements in the list. In the action column the data from the cell is the place where the _$param_ is.
+
+This part of the table composes rules which will retract the timed command for the corresponding item.
+
+![](https://i.imgur.com/5njXKEu.png)
+
