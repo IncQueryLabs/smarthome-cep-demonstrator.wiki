@@ -227,3 +227,45 @@ This part of the table composes rules which will retract the timed command for t
 
 ![](https://i.imgur.com/5njXKEu.png)
 
+# Roller shades
+
+## HomeIO devices for roller shades
+
+### Up/Down switch
+
+Up/Down switch is the same device as the Dimmer switch, only the logic built upon it is different. It also has the two interaction forms: Up and Down.
+
+The type name of an Up/Down switch is _Up_Down_Switch_. The Up switch ends with _Up_ and the Down switch ends with _Down_.
+
+Naming example
+
+A_Up_Down_Switch_1_Up
+
+D_Up_Down_Switch_Down
+
+### Roller shades motors
+
+Roller shades have motors, to control them. A motor has two interaction forms: Up and Down. Both can be turned ON or OFF. If only one of them is turned ON, the roller shades goes into that direction. If both of them are ON, it goes down, however, this should be avoided.
+
+| Up motor | Down motor | Direction |
+|----------|------------|-----------|
+| OFF      | OFF        | None      |
+| OFF      | ON         | Down      |
+| ON       | OFF        | Up        |
+| ON       | ON         | Down      |
+
+The type name of a Roller shades motor is _Roller_Shades_. The Up motor ends with _Up_ and the Down motor ends with _Down_.
+
+Naming example:
+
+A_Roller_Shades_1_Up
+
+D_Roller_Shades_Down
+
+### Roller shades openness
+
+**Description:** Roller shades openness is a sensor indicating the openness of the corresponding roller shades. It is used to switch off the motors if fully open or fully lowered. It is a NumberItem.
+
+**State:** Any percent value. The HUNDRED and ZERO static helpers can be used.
+
+**Type name:** _Roller_Shades_Openness_.
