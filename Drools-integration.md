@@ -30,19 +30,19 @@ The simulated time is handled by the _HomeioSessionClock_ in the _com.incqueryla
 
 It has methods to handle when a new HomeIO time update is received: 
 
-```
+```java
 public void newHomeioTime(Item homeioDate)
 ```
 
 And to set the actual time scale:
 
-```
+```java
 public void setTimeScale(Item timeScaleItem)
 ```
 
 The time can be advanced:
 
-```
+```java
 public void advanceClock()
 ```
 
@@ -50,15 +50,15 @@ This method is called before every event or fact insertion into the rule engine.
 
 It provides an access for getting the HomeIO time for its owner, Drools event bus client. It uses this time to log events based on HomeIO time stamps.
 
-```
+```java
 public long getHomeioTime()
 ```
 
-The return parameter is the HomeIO time in milliseconds since the Unix epoch.
+The return parameter is the HomeIO time in milliseconds since the _Unix epoch_.
 
 Attributes:
 
-```
+```java
 // The HomeIO time scale
 private float timeScale = 1;
 	
@@ -82,19 +82,19 @@ private final SessionPseudoClock droolsSessionClock;
 
 Helper methods:
 
-```
+```java
 private long elapsedTimeInHomeio(Date newHomeioTime) {
     return newHomeioTime.getTime() - lastHomeioTime.getTime();
 }
 ```
 
-```
+```java
 private long elapsedRealTimeSinceLastAdvance(Date realTime) {
     return realTime.getTime() - realTimeAtLastAdvance.getTime();
 }
 ```
 
-```
+```java
 private long getElapsedTimeSinceLastAdvance() {
     long elapsedTime = 0;
     if (lastHomeioTime != null && realTimeAtLastAdvance != null) {
@@ -112,7 +112,7 @@ private long getElapsedTimeSinceLastAdvance() {
 
 The algorithm:
 
-```
+```java
 public void advanceClock() {
     clock.advanceTime(
     		getElapsedTimeSinceLastAdvance(),
@@ -120,7 +120,7 @@ public void advanceClock() {
 }
 ```
 
-```
+```java
 public void newHomeioTime(Date newHomeioTime) {
     Date realTime = new Date();
     if (lastHomeioTime != null) {
@@ -140,7 +140,7 @@ public void newHomeioTime(Date newHomeioTime) {
 }
 ```
 
-```
+```java
 public long getHomeioTime() {
     if (lastHomeioTime != null) {
         return lastHomeioTime.getTime() 
@@ -152,7 +152,7 @@ public long getHomeioTime() {
 
 # Helper classes on the event bus for Drools resource loading
 
-```
+```java
 public interface IRuleLoader {
     public List<DrlConfiguration> getDrls();
     public List<DtableConfiguration> getDtables();
