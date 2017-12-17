@@ -79,6 +79,39 @@ The type name of a Motion detector is _Motion_Detector_. There is at most one Mo
 
 **Description:** The Brightness sensor in HomeIO can detect light from lights and outdoor light sources such as sun.
 
-**States:** BIRGHTNESS, DARKNESS.
+**States:** BRIGHTNESS, DARKNESS.
 
 The type name of a Brightness sensor is _Brightness_Sensor_. There is at most one Brightness sensor per room.
+
+## Light for Push switch rule
+
+Based on the above HomeIO devices light switching rules can be created. For Push switches the lights have to change their states. 
+
+An example of a rule, switching an outside Simple light – O_Lights_Porch_1 – with the Push switch in room A, A_Light_Switch_3.
+
+```
+rule "A Outdoor lights 1"
+    when
+        $light: Item( name == "O_Lights_Porch_1", $state : state)
+
+        ItemStateChangedEvent( name == "A_Light_Switch_3", newState == PRESSED )
+    then
+        if ($state == ON) {
+            openhab.postCommand($light, OFF);
+        } else {
+            openhab.postCommand($light, ON);
+        }
+end
+```
+
+The name of the rule is _A Outdoor lights 1_. The activation of the rule is in the _when_ section. The actions are in the _then_ section.
+
+The conditions to activate:
+
+* An item exists with the name _O_Lights_Porch_1_. The Item is saved into a variable _$light_. The light’s current state is saved into a variable _$state_. 
+* The second condition, an _ItemStateChangedEvent_ happened, the Item’s name is _A_Lights_Switch_1_ and its _newState_ is _PRESSED_.
+
+The actions:
+* Change the light’s state. 
+  * If the light’s current state is ON, we send an OFF command to it. 
+  * If the light’s current state is OFF, we send an ON command to it.
