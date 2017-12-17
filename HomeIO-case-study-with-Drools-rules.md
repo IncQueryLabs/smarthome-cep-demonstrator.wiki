@@ -135,3 +135,41 @@ The rule template has 3 parameters: _brightnessSensor_, _motionDetector_ and _li
 |F_Motion_Detector|F_Brightness_Sensor|F_Lights_2_Analog|
 |G_Motion_Detector|G_Brightness_Sensor|G_Lights_Analog|
 
+The first row is just a description. Drools will start processing the table from the second row which is specified in the configuration of the resource. Note, this is the full content of the table, so no additional data are needed.
+
+**The rule template’s relevant snippet.**
+
+```
+rule "Lights for motion_@{row.rowNumber}"
+    when
+       $light : Item( name == "@{light}", state == ZERO )
+       Item( name == "@{brightnesSensor}", state == DARKNESS )
+		
+       ItemStateChangedEvent( name == "@{motionDetector}", newState == MOTION)
+    then
+        openhab.postCommand($light, ON);
+end
+```
+
+The @{variableName} part will be replaced with the corresponding data. The _row.rowNumber_ is defined by the Drools, and it can be used to get the actual row number in the table. It is used to generate individual rule names. For the Light’s state, the ZERO is used instead of the OFF because the inside lights have dimmer functionality, so the Dimmable form of the light is used, which only has percent values.
+
+When Drools generates rules from the template, this will one of them:
+
+```
+rule "Lights for motion_1"
+    when
+       $light : Item( name == "A_Lights_Analog", state == ZERO )
+       Item( name == "A_Brightness_Sensor", state == DARKNESS )
+		
+       ItemStateChangedEvent( name == "A_Motion_Detector", newState == MOTION)
+    then
+        openhab.postCommand($light, ON);
+end
+```
+
+## Dimmer functionality rules
+
+With the help of the Dimmable switch, we can switch a Dimmable light on or off with a Short press, or increase or decrease the light’s brightness with a Long press.
+
+In HomeIO – as mentioned in the description of the Dimmer switch – the Short press and Long press functionality is not provided by the Dimmer switch, it has to be handled with outer logic. This enables us to customize, how long we have to hold the switch to change into dimming mode and the intensity of the dimming.
+### Short press
