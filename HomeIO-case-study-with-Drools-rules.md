@@ -1,0 +1,84 @@
+To be able to understand the automation rules based on HomeIO devices first we have to understand the functioning of HomeIO devices.  In every section the first part is a presentation of the used devices. 
+
+# Light system
+## HomeIO devices for light
+### Light switches in HomeIO
+There are two types of devices to control a light in HomeIO: Push switch and Dimmer switch. Both of them are read only devices.
+#### Push switch
+**Description:** A simple push switch. It can be pressed and released. When released, it bounces back to its original state.
+
+**States:** PRESSED, RELEASED.
+
+**Usage:** If pressed, the corresponding light changes its state.
+
+The type name of a Push switch is _Light_Switch_.
+
+#### Dimmer switch
+
+There are many types of dimmer switches, but in general, they are used to adjust the brightness of the lights. The concrete type of switch, used in HomeIO is a switch that can be pressed into two directions: Up and Down. Usually, if we short press it, it will act as a regular switch. If we long press it, it will change into dimming mode and increases or decreases the brightness of the light until the switch is held.
+
+HomeIO’s Dimmer switches by default does not provide short press and long press functionality, they have to be handled with an outer logic based on how long the switch is pressed, and into witch direction.
+
+A switch can have three states: pressed up, pressed down or released. The switch has two interaction form: Up and Down. If one of them is pressed, its state is PRESSED, and the other’s state is RELEASED. If none of them is pressed (the state is released), both states are RELEASED. Both of them cannot be pressed at once (physically in HomeIO).
+
+The type name of a Dimmer is _Light_Switch_Dimmer_. The Up switch ends with _Up_ and the Down switch ends with _Down_.
+
+Naming example:
+
+_C_Light_Switch_ – Push Switch in room C. Room C has only one push switch.
+
+_A_Light_Switch_1_ – First Push switch in room A. Room A has three Push switches.
+
+_A_Light_Switch_Dimmer_1_Up_ -  First Dimmer in room A. Room A has three Dimmers. This is the Up interaction form of the dimmer. Note, this is a different switch from A_Light_Switch_1.
+
+_A_Light_Switch_Dimmer_3_Down_ – Third Dimmer in room A. This is the Down interaction form of the dimmer.
+
+### Lights in HomeIO
+
+Every light in HomeIO has two representation forms: simple and dimmable. Unfortunately, their states are not synchronized. If the Dimmable light’s state is not ZERO, the light’s actual state is the state of the dimmable light, else it is state is the state of the simple light. To avoid this, when a light’s dimmer functionality is used, I always use the dimmable form to control it.
+
+#### Simple light
+
+**States:** ON, OFF.
+ 
+**Commands:** ON, OFF.
+
+The type name of a Simple light is _Lights_.
+
+#### Dimmable light
+
+**States:** Percent.
+
+**Commands:** Percent, ON, OFF, ZERO, HUNDRED.
+
+The type name of a Dimmable light is also _Lights_. To be able to distinguish it from the Simple light, it ends with _Analog_.
+
+Naming example:
+
+_A_Lights_ – Simple form of light in room A. There is only one light in room A, so no additional ID needed.
+
+_A_Lights_Analog_ – Dimmable form of the above Simple light.
+
+_D_Lights_1_ – Simple form of the first light in room D. There are two lights in room D
+
+_D_Lights_2_Analog_ – Dimmable form of the second light in room D.
+
+### Sensors
+
+Sensors are read only, so they cannot receive commands.
+
+#### Motion detector
+
+**States:** MOTION, NOMOTION
+
+**Description:** If the Motion detector detects us, its state is MOTION for 5 seconds. The Motion detector does not retrigger, so it will always switch to NOMOTION state after 5 seconds, it does not matter if we move again in this interval.
+
+The type name of a Motion detector is _Motion_Detector_. There is at most one Motion detector per room.
+
+#### Brightness sensor
+
+**Description:** The Brightness sensor in HomeIO can detect light from lights and outdoor light sources such as sun.
+
+**States:** BIRGHTNESS, DARKNESS.
+
+The type name of a Brightness sensor is _Brightness_Sensor_. There is at most one Brightness sensor per room.
