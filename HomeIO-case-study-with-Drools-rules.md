@@ -339,3 +339,144 @@ end
 ```
 
 # Alarm system
+
+HomeIO alarm system’s functioning in wired mode. The alarm can be armed and disarmed with the Alarm keypad. If the alarm is armed, it will be only activated after a short time, to leave time for leaving the house. After that, if any movement or door opening is detected, the Sirens are switched on.
+I have also implemented these functionalities, plus I have expanded it with another. The idea behind it is to try to detect someone’s presence with different sensors. The motion detectors are usually easy to trick because they usually use infrared radiation to detect changes in the temperature. If we use a big object to shield us, it will not be able to detect us. Most types of door detectors can also be bypassed. They usually use magnetic field to detect if the door is closed. With a high enough magnetic field, the detector can be tricked. 
+Based on this, I wanted to provide another possibility to detect an intruder’s presence. If someone breaks into our house, he usually does it at night, and he uses some kind of light source, which can be detected with the brightness sensors, and the alarm can be raised. As this might not be as powerful individually as the previous ones, combination of them can offer a greater and unexpected defense. In an alarm system, the more ways it has to detect an intruder, the better it is.
+
+## HomeIO devices for alarm
+
+As mentioned in the precious section, the alarm uses Motion detectors, Brightness sensors, Door detectors, Alarm keypad, Sirens.
+
+### Door detector
+**Description:** The Door detector is used to detect opened doors. The Door detector is a ContactItem.
+
+**States:** DOOR_OPENED, DOOR_CLOSED.
+
+**Type name:** _Door_Detector_.
+
+### Alarm keypad
+
+![](https://i.imgur.com/nFxDcsE.png)
+
+Description: The Alarm keypad in HomeIO. The code is unchangeable, 1234. After entering the code, it can be armed with 1, and disarmed with 2. The Alarm keypad is a ContactItem.
+
+States: ARMED and DISARMED.
+
+Name: _E_Alarm_Key_Pad_Armed_.
+
+### Siren
+
+**Description:** The Siren can be turned on or off. If it is on, red light and sound indicates it. The Siren is a SwitchItem.
+
+**States:** ON, OFF.
+
+**Type name:** _Siren._ There are two Sirens. An indoor in room _E_ and an outdoor _O_.
+
+## Alarm armed rules
+
+I have created a helper event _AlarmArmed_. Its purpose is to indicate wheter the alarm is armed. It can also be used for time comparison with other events. There is only one event present at a time (for easier time comparison). 
+
+If the alarm is armed, an _AlarmArmed_ event is fired.
+
+```
+rule "Alarm armed"
+    when
+        not( AlarmArmed() )
+        ItemStateChangedEvent( name == "E_Alarm_Key_Pad_Armed", newState == ARMED)
+    then
+        insert(new AlarmArmed());
+end
+```
+
+If the alarm is disarmed, this event is retracted.
+
+```
+rule "Alarm disarmed"
+    when
+        $armed : AlarmArmed()
+        
+        ItemStateChangedEvent( name == "E_Alarm_Key_Pad_Armed", newState == DISARMED)
+    then
+        retract($armed);
+end
+```
+
+## Alarm raised rules
+
+I have created a helper event _AlarmRaised_. Its purpose is to avoid code duplication. The individual intruder detector rules can just fire this event. 
+
+If an _AlarmRaised_ event is detected, the Sirens switch on. 
+
+```
+rule "Alarm raised"
+    when
+        AlarmRaised()
+    then
+        openhab.postCommand("E_Siren", ON);
+        openhab.postCommand("O_Siren", ON);
+end
+```
+
+When the alarm is raised, the sirens should go off, if the alarm is disarmed with the keypad.
+
+```
+rule "Alarm stop"
+    when
+        not( AlarmArmed() )
+        $alarmRaised : AlarmRaised()
+    then
+        retract($alarmRaised);
+        openhab.postCommand("E_Siren", OFF);
+        openhab.postCommand("O_Siren", OFF);
+end
+```
+
+## Alarm for motion or opened door rule
+
+This rule is responsible for raising the alarm if movement or door opening detected. 
+
+The conditions of this rule: 
+* The alarm is armed.
+* Alarm is not raised yet. 
+* 10 seconds elapsed since the alarm arming. 
+* Motion or door opening detected.
+
+```
+rule "Alarm for motion or door open"
+    when
+        $armed : AlarmArmed()
+        not ( AlarmRaised() )
+        
+        ItemStateChangedEvent( this after[10s] $armed && ( 
+        ( name matches ".*Motion_Detector" && newState == MOTION ) || 
+        ( name matches ".*Door_Detector.*" && newState == DOOR_OPENED ) ) )
+    then
+        insert(new AlarmRaised());
+end
+```
+
+The AlarmArmed event is saved into an _$armed_ variable. The _ItemStateChangedEvent( this after[10s] $armed_ part guaranties that our rule will only activate if the events happened 10 seconds after the arming of the alarm. The _matches_ keyword is used for regex expressions. With its help, we can check if the _Motion_Detector_ or the _Door_Detector_ substring is present in an item name, as opposed to listing all available Motion detector and Door detector names. The action of this rule _(insert(new AlarmRaised()))_ is to create an _AlarmRaised_ event.
+
+## Alarm for light rule
+The introduced alarm for light with the help of the Brightness sensors. The alarm is raised when two sequential brightness is detected in a short time. The alarm only activates for the second brightness to avoid false detections. If a brightness is detected, other sensors also detects it. To filter this out, between the two brightness, some time has to elapse.
+
+The conditions of this rule:
+* The alarm is armed. 
+* Alarm is not raised yet.
+* 10 seconds elapsed since the alarm arming. 
+* First brightness detected.
+* 5 seconds after, but within 1 minute of the first brightness, a second brightness is also detected.
+
+```
+rule "Alarm for light"
+    when
+        $armed : AlarmArmed()
+        not ( AlarmRaised() )
+        $firstBrigthness : ItemStateHistory(this after[10s] $armed, name matches ".*Brightness_Sensor", newState == BRIGHTNESS)
+        
+        $secondBrigthness : ItemStateChangedEvent(this after[5s, 1m] $firstBrigthness, name matches ".*Brightness_Sensor", newState == BRIGHTNESS)
+    then
+        insert(new AlarmRaised());
+end
+```
