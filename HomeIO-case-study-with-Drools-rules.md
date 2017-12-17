@@ -115,3 +115,23 @@ The actions:
 * Change the light’s state. 
   * If the light’s current state is ON, we send an OFF command to it. 
   * If the light’s current state is OFF, we send an ON command to it.
+
+## Light for motion rule
+
+With the help of a Motion detector and Brightness sensor, we can compose rules to switch on the lights if the Motion detector detects motion, the Brightness sensor detects darkness and the Light is off. Because of the fact, that one Motion detector and one Brightness sensor can be at most one in a room in HomeIO and they occur together, so these rules suite to a template. This is a good example to show the Drools Rule Template functionality.
+
+The rule template has 3 parameters: _brightnessSensor_, _motionDetector_ and _light_. These parameters are in an excel table. Each row has 3 columns for the 3 parameters. Every row will be a new rule where the parameters are the row’s cell values.
+
+**The data from the table:**
+
+|Motion detector|Brightness sensor|Light to switch|
+|---------------|-----------------|---------------|
+|A_Motion_Detector|A_Brightness_Sensor|A_Lights_Analog|
+|B_Motion_Detector|B_Brightness_Sensor|B_Lights_1_Analog|
+|D_Motion_Detector|D_Brightness_Sensor|D_Lights_1_Analog|
+|D_Motion_Detector|D_Brightness_Sensor|D_Lights_2_Analog|
+|E_Motion_Detector|E_Brightness_Sensor|E_Lights_Analog|
+|F_Motion_Detector|F_Brightness_Sensor|F_Lights_1_Analog|
+|F_Motion_Detector|F_Brightness_Sensor|F_Lights_2_Analog|
+|G_Motion_Detector|G_Brightness_Sensor|G_Lights_Analog|
+
