@@ -59,6 +59,7 @@ end
 These examples show automation rules for the roller shade functionality.
 
 ![](https://i.imgur.com/5EsVqDy.png)
+
 Reminder about the roller shades motors handling for the switch.
 
 For every state transition of the above diagram, a different automation rule is created with this tool. When I manually created the rules for this roller shades with Drools, I could merge the two rule for the up press, however, that is not available here.
