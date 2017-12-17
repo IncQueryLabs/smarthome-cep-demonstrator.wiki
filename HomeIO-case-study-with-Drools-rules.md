@@ -269,3 +269,73 @@ D_Roller_Shades_Down
 **State:** Any percent value. The HUNDRED and ZERO static helpers can be used.
 
 **Type name:** _Roller_Shades_Openness_.
+
+## Roller shades functionality rules
+
+With the Up/Down switch, there are two possible ways to control the Roller shades. The first one works similarly to the Dimmer functionality. It goes up as long as we hold the switch in the Up direction. However, this has a disadvantage that we have to wait it out, until it goes up. The second one is when we press the switch into up direction, then the Roller shades goes up until it is pressed into the opposite direction or fully opens. This is the basic HomeIO functionality for this, so I have decided to implement this. The following logic is represented in a diagram below:
+
+![](https://i.imgur.com/5EsVqDy.png)
+
+This logic could be separated into two rules for the two events: Pressed up and Pressed down.
+
+![](https://i.imgur.com/XOesUAx.png)
+
+The rule to handle the up switching:
+
+```
+rule "D roller shades up switch"
+    when
+        $upMotor : Item( name == "D_Roller_Shades_Up", state == OFF)
+        $downMotor : Item( name == "D_Roller_Shades_Down", $stateDown : state) 
+        $itemState : ItemStateChangedEvent( name == "D_Up_Down_Switch_Up", newState == OPEN )
+    then
+        if ( $stateDown == OFF ) {
+        	openhab.postCommand($upMotor, ON);
+        } else {
+            openhab.postCommand($downMotor, OFF);
+        }
+end
+```
+
+The rule to switch off the motor when fully open:
+
+```
+rule "D roller shades up off"
+	when
+		$upMotor : Item( name == "D_Roller_Shades_Up", state == ON)
+		ItemStateChangedEvent( name == "D_Roller_Shades_Openness", newState == HUNDRED )
+	then
+		openhab.postCommand($upMotor, OFF);
+end
+```
+
+Based on the logic of the up switching, the down switching is created:
+
+```
+rule "D RollerShades down switch"
+    when
+        $upMotor : Item( name == "D_Roller_Shades_Up", $stateUp : state)
+        $downMotor : Item( name == "D_Roller_Shades_Down", state == OFF) 
+        $itemState : ItemStateChangedEvent( name == "D_Up_Down_Switch_Down", newState == OPEN )
+    then
+        if( $stateUp == OFF) {
+            openhab.postCommand($downMotor, ON);
+        } else {
+            openhab.postCommand($upMotor, OFF);
+        }
+end
+```
+
+The rule to switch off the motor when fully lowered:
+
+```
+rule "D roller shades down off"
+	when
+		$downMotor : Item( name == "D_Roller_Shades_Down", state == ON) 
+		ItemStateChangedEvent( name == "D_Roller_Shades_Openness", newState == ZERO)
+	then
+		openhab.postCommand($downMotor, OFF);
+end
+```
+
+# Alarm system
