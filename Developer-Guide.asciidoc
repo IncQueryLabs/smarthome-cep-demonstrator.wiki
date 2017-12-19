@@ -3,40 +3,28 @@
 This page contains a description about how to set up the development environment.
 
 ## Dependencies
-1. Eclipse
+1. Eclipse for RCP and RAP Developers
 2. Maven
 
 ## Install
 Oomph setup is currently under development, which will simplify the install, until that:
 
-* Clone our git repository: *git clone https://github.com/IncQueryLabs/smarthome-cep-demonstrator.git*
-* On the same level with *smarthome-cep-demonstrator*, a *libs* folder should be created. Download the files below, and place it there
+* Follow the steps to install the https://github.com/IncQueryLabs/openhab-homeio-mqtt-bridge[OpenHAB-HomeIO-MQTT bridge]. The optional steps are not needed there because they are already configured in this install.
+* Clone this git repository: `git clone https://github.com/IncQueryLabs/smarthome-cep-demonstrator.git`.
+* The target platform excepts a *libs* folder at *${eclipse_workspace_loc}\..\libs*, so create a *libs* folder on the same level with your worspace. Download the files below, and place them there.
 ** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/binding/org.openhab.binding.mqtt/1.10.0-SNAPSHOT/org.openhab.binding.mqtt-1.10.0-20170626.132034-43.jar[MQTT Event Bus binding]
 ** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/io/org.openhab.io.transport.mqtt/1.10.0-SNAPSHOT/org.openhab.io.transport.mqtt-1.10.0-20170626.132034-43.jar[OpenHAB MQTT transport]
 ** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/ui/org.openhab.ui.habpanel/2.2.0-SNAPSHOT/org.openhab.ui.habpanel-2.2.0-20170918.213904-44.jar[habpanel]
-** EngineIO.dll from the https://realgames.co/downloads/tutorials/homeio/sdk.zip[Home I/O SDK]
-* Run *mvn clean install* in the root of the projects.
-* Import the projects into eclipse (previous step is essential in order to compile correctly)
-* Set the *SmarthomeRuntime.target* as active target platform
-* Run *openHAB_Runtime.launch* from eclipse.
+* Run *mvn clean generate-sources* in the *smarthome-cep-demonstrator* folder.
+* Install the following from the Eclipse market place.
+** Eclipse Xtend 2.11.0
+** Sirius 5.0
+** Viatra 1.7
+* Import the projects into Eclipse.
+* Set the *SmarthomeRuntime.target* as active target platform in Eclipse.
 
-## HomeIO-MQTT connector
+## Run demo HomeIO rules
 
-This is a simple C# project to connect smarthome with Home I/O simulator.
-
-What you need to do:
-
-* Download and install Visual Studio (2015 or later)
-* Download and install https://realgames.co/home-io/[Home I/O]
-** Follow the https://realgames.co/docs/homeio/en/installation/[installation guide]
-** 30 days free trial available
-* Download the https://realgames.co/downloads/tutorials/homeio/sdk.zip[Home I/O SDK]
-** Untrack it and copy _lib/EngineIO.dll_ into your project libs folder
-* Open _HomeIO MQTT Connector_ solution and run project build
-
-## Install and configure RabbitMQ
-
-Another MQTT broker can also be used, configure it to be *localhost:1883* (default MQTT port)
-
-* Download and run https://www.rabbitmq.com/install-windows.html[RabbitMQ Installer]
-* Enable mqtt plugin: `rabbitmq-plugins enable rabbitmq_mqtt`
+* Run smarthome-simulator/HomeIO/homeio-resources/launch/*HomeIO_Demo_Runtime.launch*.
+* Run *HomeIO* and set the devices you want to use to *External Mode* (blue).
+* Build and run *OpenHAB-HomeIO-MQTT-bridge* to connect OpenHAB and HomeIO. Note, before this, make sure that Eclipse SmartHome (OpenHAB) and Drools rule engine are loaded correctly and initialzed the Items. This can take up to a minute.
