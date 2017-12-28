@@ -217,7 +217,7 @@ For this functionality, Drools decision table is used. Its purpose is similar to
 
 The relevant parts of the table which handles the sending of a TimedDimmer command:
 
-![](https://i.imgur.com/rUQYEu8.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/DecisionTable1.png)
 
 The red cells are the cells containing the rule logic, and the green cells are the data cells. The blue cells are just description. First row of the red cells specifies whether the column is evaluated as a condition or an action. If the first row was a condition in that column, the second row of the red cells specifies the fact or event, upon which we have a condition. The third row of the red cells is where we have the condition to the attribute of the above specified fact or event. If we want to use more attribute condition to one fact or event, we have to merge its cell with its neighboring column, like it is done with _ItemStateChangedEvent_. If the first row was an action, the second row is not needed, and the third row is the action to execute if all conditions match.
 
@@ -225,7 +225,7 @@ The rules are generated from the logic specified in the red cells, and the data 
 
 This part of the table composes rules which will retract the timed command for the corresponding item.
 
-![](https://i.imgur.com/5njXKEu.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/DecisionTable2.png)
 
 # Roller shades
 
@@ -274,11 +274,11 @@ D_Roller_Shades_Down
 
 With the Up/Down switch, there are two possible ways to control the Roller shades. The first one works similarly to the Dimmer functionality. It goes up as long as we hold the switch in the Up direction. However, this has a disadvantage that we have to wait it out, until it goes up. The second one is when we press the switch into up direction, then the Roller shades goes up until it is pressed into the opposite direction or fully opens. This is the basic HomeIO functionality for this, so I have decided to implement this. The following logic is represented in a diagram below:
 
-![](https://i.imgur.com/5EsVqDy.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/RollerShadesDiagram.png)
 
 This logic could be separated into two rules for the two events: Pressed up and Pressed down.
 
-![](https://i.imgur.com/XOesUAx.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/RollerShadesRuleDiagram.png)
 
 The rule to handle the up switching:
 
@@ -357,7 +357,7 @@ As mentioned in the precious section, the alarm uses Motion detectors, Brightnes
 
 ### Alarm keypad
 
-![](https://i.imgur.com/nFxDcsE.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/AlarmKeypad.png)
 
 Description: The Alarm keypad in HomeIO. The code is unchangeable, 1234. After entering the code, it can be armed with 1, and disarmed with 2. The Alarm keypad is a ContactItem.
 

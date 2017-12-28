@@ -2,7 +2,7 @@
 
 This example shows an automation rule, to turn on the light (A_Ligths) when the motion detector detects motion (A_Motion_Detector), and the brightness sensor detects darkness (A_Brightness_Sensor).
 
-![](https://i.imgur.com/n1P0DvR.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/RuleGeneratorLightForMotionRule.png)
 
 The Drools rule generated from this:
 
@@ -27,7 +27,7 @@ end
 # Light switch rule
 This example shows an automation rule, to switch a light with multiple connected push switches.
 
-![](https://i.imgur.com/mRFgmWk.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/RuleGeneratorLightSwitchRule.png)
 
 The Drools rule generated from this:
 
@@ -58,7 +58,7 @@ end
 
 These examples show automation rules for the roller shade functionality.
 
-![](https://i.imgur.com/5EsVqDy.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/RollerShadesDiagram.png)
 
 Reminder about the roller shades motors handling for the switch.
 
@@ -66,7 +66,7 @@ For every state transition of the above diagram, a different automation rule is 
 
 An example of one of the four automation rules, when the switch is pressed up, and the Down motor is off, we turn on the Up motor:
 
-![](https://i.imgur.com/jHU3pMs.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/RuleGeneratorRollerShadesOnRule.png)
 
 The Drools rule generated from this:
 
@@ -92,7 +92,7 @@ end
 
 An example automation rule to turn of the Up motor when fully open:
 
-![](https://i.imgur.com/AVxwGsN.png)
+![](https://github.com/IncQueryLabs/smarthome-cep-demonstrator/wiki/images/RuleGeneratorRollerShadesOffRule.png)
 
 The Drools rule generated from this:
 
