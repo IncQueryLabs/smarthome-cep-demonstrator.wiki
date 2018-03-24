@@ -14,7 +14,7 @@ Oomph setup is currently under development, which will simplify the install, unt
 * The target platform excepts a *libs* folder at *${eclipse_workspace_loc}\..\libs*, so create a *libs* folder on the same level with your worspace. Download the files below, and place them there.
 ** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/binding/org.openhab.binding.mqtt/1.10.0-SNAPSHOT/org.openhab.binding.mqtt-1.10.0-20170626.132034-43.jar[MQTT Event Bus binding]
 ** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/io/org.openhab.io.transport.mqtt/1.10.0-SNAPSHOT/org.openhab.io.transport.mqtt-1.10.0-20170626.132034-43.jar[OpenHAB MQTT transport]
-** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/ui/org.openhab.ui.habpanel/2.2.0-SNAPSHOT/org.openhab.ui.habpanel-2.2.0-20170918.213904-44.jar[habpanel]
+** https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/ui/org.openhab.ui.habpanel/2.2.0-SNAPSHOT/org.openhab.ui.habpanel-2.2.0-20171216.113640-96.jar[habpanel]
 * Run *mvn clean generate-sources* in the *smarthome-cep-demonstrator* folder.
 * Install the following from the Eclipse market place.
 ** Eclipse Xtend 2.11.0
